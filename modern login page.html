@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Student Register</title>
+    <style>
+        /* 1. Background & Centering */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            /* A modern gradient background */
+            background: linear-gradient(45deg, rgb(74, 199, 240) 0%, #fad0c4 99%, #fad0c4 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2. The Card (The "Closed" State) */
+        .login-container {
+            background: rgba(255, 255, 255, 0.9);
+            /* Slightly transparent */
+            backdrop-filter: blur(10px);
+            /* Blurs the background behind the card */
+            width: 320px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            /* Hides the form when closed */
+
+            /* KEY: The transition properties control the speed of the "Opening" */
+            transition: all 0.5s ease-in-out;
+
+            /* Initial State: Small height, just enough for the title */
+            height: 80px;
+            position: relative;
+            cursor: pointer;
+            /* Shows a hand icon to indicate it's clickable/hoverable */
+        }
+
+        /* 3. The "Open" State (Triggered on Hover) */
+        .login-container:hover {
+            height: 450px;
+            /* Expands to fit the form */
+            transform: translateY(-10px);
+            /* Lifts up slightly */
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            /* Shadow grows */
+        }
+
+        /* Header Styling */
+        .login-container h2 {
+            text-align: center;
+            color: #444;
+            margin: 0;
+            padding: 25px 0;
+            /* Centers text vertically in the closed state */
+            font-size: 24px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .login-container:hover h2 {
+            color: #ff6b6b;
+            /* Changes color when open */
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 4. The Form Content (Initially Hidden) */
+        .form-content {
+            padding: 20px 30px;
+            opacity: 0;
+            /* Invisible when closed */
+            transform: translateY(20px);
+            /* Pushed down slightly */
+            transition: all 0.4s ease;
+            transition-delay: 0.1s;
+            /* Waits slightly before showing */
+        }
+
+        /* Form Content when Container is Hovered */
+        .login-container:hover .form-content {
+            opacity: 1;
+            /* Becomes visible */
+            transform: translateY(0);
+            /* Slides into place */
+        }
+
+        /* Input Styling */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            background: transparent;
+            outline: none;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-bottom-color: #ff6b6b;
+        }
+
+        label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Button Styling */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #ff4757;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>Student Register</h2>
+
+        <div class="form-content">
+            <form>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter Name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter Email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Mobile No.</label>
+                    <input type="tel" placeholder="Enter Mobile" required>
+                </div>
+
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
